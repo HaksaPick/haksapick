@@ -1,0 +1,26 @@
+{
+  "toolCode": "HAKSAPICK_C",
+  "toolName": "HaksaPick 공지 조회·알림",
+  "toolVersion": "0.2.0",
+  "description": "학교 공지 표시와 사용자별 알림 생성·조회·읽음·기록을 제공하는 C 기능",
+  "axes": {
+    "frontend": true,
+    "backend": true,
+    "core": false
+  },
+  "frontend": {
+    "routePath": "/tools/haksapick",
+    "menuName": "맞춤 공지·알림"
+  },
+  "backend": {
+    "desiredBasePath": "/api/tools/haksapick"
+  },
+  "environmentVariables": [
+    "CAMPUS_DB_URL",
+    "CAMPUS_BACKEND_URL",
+    "CAMPUS_JWT_ISSUER_URI",
+    "CAMPUS_JWT_JWK_SET_URI",
+    "CAMPUS_JWT_AUDIENCE",
+    "CAMPUS_DEV_JWT_TTL_SECONDS"
+  ]
+}

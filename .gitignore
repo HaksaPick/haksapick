@@ -1,0 +1,28 @@
+node_modules/
+dist/
+*.tar.gz
+.superpowers/
+*.db
+*.db-*
+build/
+.gradle/
+__pycache__/
+.checks/
+.env
+.env.*
+*.pem
+*.key
+*.log
+
+# 개인 도구·편집기 설정
+.claude/settings.local.json
+.idea/
+.vscode/
+*.zip
+.DS_Store
+Thumbs.db
+
+# 개인 참고 문서 (GitHub에 올리지 않음)
+docs/superpowers/
+docs/README.md
+docs/간소화_검증결과.md
