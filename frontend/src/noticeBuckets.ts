@@ -1,7 +1,7 @@
 import type { Notice } from './types';
 
 /**
- * 맞춤 공지 추천 분류(설계: 작업기록/02_추천분류표시_설계.md, 상태: 제안).
+ * 맞춤 공지 추천 분류(설계: docs/c-notes/02_추천분류표시_설계.md, 상태: 제안).
  * B 추천 기능 연결 전이라 분류 값과 originalBucket 필드는 B와 합의되지 않았다.
  */
 export type TabBucket = 'recommend' | 'review' | 'ineligible';
