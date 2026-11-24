@@ -1,5 +1,6 @@
 import type { Notice, Notification, NoticeService, ReadResult, RequestApi, ResponseAdapter } from './types';
 import { developmentResponseAdapter, readResponse } from './responseAdapter';
+import { EXAMPLE_BUCKET_NOTICES } from './noticeBuckets.ts';
 
 export const NOTICE_API_URL = '/api/tools/haksapick/me/notices';
 export const NOTIFICATION_API_URL = '/api/tools/haksapick/me/notifications';
@@ -7,6 +8,7 @@ export const NOTIFICATION_API_URL = '/api/tools/haksapick/me/notifications';
 /**
  * 공지·알림 API 호출. requestApi에는 Bearer를 붙이는 session.request를 넘긴다.
  * scenario: 'empty'·'error'는 화면 상태 확인용(?scenario=...)으로 서버를 호출하지 않는다.
+ * 'buckets'는 맞춤 공지만 추천 분류 예시 데이터로 바꾼다(알림은 서버 조회).
  */
 export function createNoticeService({
   scenario = 'normal', noticeApiUrl = NOTICE_API_URL, notificationApiUrl = NOTIFICATION_API_URL,
@@ -29,6 +31,7 @@ export function createNoticeService({
     async getNotices() {
       check();
       if (empty) return [];
+      if (scenario === 'buckets') return EXAMPLE_BUCKET_NOTICES.map(n => ({ ...n }));
       const body = await request<{ items?: Notice[] }>(noticeApiUrl, 'GET',
         '공지 조회에 실패했어요. 잠시 후 다시 시도해 주세요.');
       if (!Array.isArray(body?.items)) throw Error('공지 응답 형식이 올바르지 않아요.');

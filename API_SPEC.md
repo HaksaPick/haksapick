@@ -80,6 +80,17 @@ Backend는 `ApiResponseAdapter.success(Object)` / `error(String, String)`에서 
 | reason | string 또는 null | 현재 사용자의 추천 이유 |
 | tags | string[] | 표시용 태그 |
 
+추천 분류 선택 필드 (**제안, B 미합의**. 설계: C 작업기록 `02_추천분류표시_설계.md`). 지금 서버는 보내지 않으며, 프론트는 필드가 없으면 기존 목록 그대로 표시한다.
+
+| 필드 | 형식 | 의미 |
+|---|---|---|
+| bucket | `recommend` \| `review` \| `ineligible` \| `past` 또는 없음 | 주 분류. 숨김 분류(`excluded`·`not_relevant`·`analysis_error`)는 서버가 빼는 안이며, 프론트도 모르는 값은 표시하지 않음 |
+| checkItems | string[] 또는 없음 | 확인할 내용·충족하지 못한 조건 문장 |
+| deadline | `YYYY-MM-DD` 또는 null | 마감일. `past` 공지에 표시 |
+| originalBucket | `recommend` \| `review` \| `ineligible` 또는 없음 | `past`일 때 마감 전 분류. 없으면 목록 맨 아래 '마감된 공지' 묶음에 표시. 필드 이름도 제안 |
+
+화면 확인용 예시 데이터: 주소에 `?scenario=buckets`를 붙이면 맞춤 공지만 서버 대신 예시 데이터(`frontend/src/noticeBuckets.ts`)로 표시한다.
+
 현재 조회 서비스는 예시 공지를 반환한다. 실제 수집·추천 공급의 누락 허용·필드 변환·정렬은 통합 시 확정한다.
 
 공지·알림 목록 데이터:
